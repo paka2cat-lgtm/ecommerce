@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
+/* Kenya-inspired premium palette + motion-friendly surfaces */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light theme */
+  --background: #f8faf9;
+  --foreground: #121614;
+
+  --primary: #0f766e; /* deep teal-green */
+  --primary-foreground: #ffffff;
+
+  --accent: #d4af37; /* gold */
+  --accent-foreground: #0b0d0c;
+
+  --muted: #f2f4f3;
+  --muted-foreground: #5c6260;
+
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+
+  --border: #e5e7eb;
+  --input: #d1d5db;
+  --ring: #0f766e;
+
+  --radius: 14px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark theme */
+    --background: #0a0b0a;
+    --foreground: #e6e8e6;
+
+    --primary: #10b981; /* emerald */
+    --primary-foreground: #0a0b0a;
+
+    --accent: #d4af37;
+    --accent-foreground: #0a0b0a;
+
+    --muted: #141615;
+    --muted-foreground: #a1a5a3;
+
+    --card: #101211;
+    --card-foreground: #e6e8e6;
+
+    --border: #1f2420;
+    --input: #2a2f2b;
+    --ring: #34d399;
   }
 }
 
+/* Base typography + smoother font rendering */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans, system-ui), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Rounded tokens utility (optional) */
+.rounded-card { border-radius: var(--radius); }
+
+/* Animated background mesh */
+.bg-aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 480px;
+  filter: blur(36px) saturate(120%);
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(35% 50% at 20% 60%, color-mix(in oklch, var(--color-primary) 70%, transparent) 0%, transparent 60%),
+              radial-gradient(30% 45% at 60% 40%, color-mix(in oklch, var(--color-accent) 65%, transparent) 0%, transparent 55%),
+              radial-gradient(25% 40% at 85% 75%, color-mix(in oklch, var(--color-primary) 50%, transparent) 0%, transparent 50%);
+  opacity: 0.6;
+  animation: auroraShift 18s ease-in-out infinite alternate;
+}
+
+@keyframes auroraShift {
+  0% { transform: translateY(0px) scale(1); opacity: 0.55; }
+  50% { transform: translateY(-18px) scale(1.02); opacity: 0.7; }
+  100% { transform: translateY(0px) scale(1); opacity: 0.6; }
+}
+
+/* Subtle grid overlay for depth */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--color-border) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--color-border) 60%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(70% 60% at 50% 20%, #000 10%, transparent 70%);
+  opacity: 0.35;
+}
+
+/* Radix NavigationMenu animations */
+.nav-content[data-state="open"] { animation: menuIn 180ms cubic-bezier(.2,.8,.2,1); }
+.nav-content[data-state="closed"] { animation: menuOut 140ms ease-in; }
+.nav-trigger[data-state="open"] { background-color: color-mix(in oklch, var(--color-foreground) 10%, transparent); }
+
+@keyframes menuIn { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes menuOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(4px) scale(.98); } }
+
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(12); opacity: 0; }
 }
